@@ -1,0 +1,98 @@
+.cart-page-container {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    background: #f4f4f9;
+    min-height: 80vh;
+}
+
+.cart-card {
+    background: white;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.cart-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.cart-item-detail {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 30px;
+}
+
+.item-image img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.item-info h3 { font-size: 22px; margin-bottom: 10px; }
+.item-price-label { font-size: 18px; font-weight: bold; color: #FF4500; }
+
+/* ສ່ວນເລືອກສີ */
+.color-selection { margin-top: 20px; }
+.color-options { display: flex; gap: 15px; margin: 10px 0; }
+
+.color-radio input { display: none; }
+.checkmark {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    border: 3px solid #eee;
+    transition: 0.3s;
+}
+
+.color-radio input:checked + .checkmark { border-color: #FF4500; transform: scale(1.1); }
+
+/* ກຳນົດສີຕົວຢ່າງ */
+.color-1 { background: #be9b7b; } /* Natural */
+.color-2 { background: #454d5c; } /* Blue */
+.color-3 { background: #f2f3ee; } /* White */
+.color-4 { background: #3c3d3a; } /* Black */
+.color-5 { background: #717372; } /* Gray */
+
+/* ປຸ່ມກົດ ຊ້າຍ-ຂວາ */
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.btn-cancel, .btn-checkout {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-cancel { background: #eee; color: #666; }
+.btn-cancel:hover { background: #ddd; }
+
+.btn-checkout { 
+    background: linear-gradient(45deg, #FF4500, #ff2e00); 
+    color: white; 
+}
+.btn-checkout:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Responsive ສໍາລັບມືຖື */
+@media (max-width: 600px) {
+    .cart-item-detail { flex-direction: column; align-items: center; text-align: center; }
+    .color-options { justify-content: center; }
+    .cart-actions { flex-direction: column-reverse; } /* ຍົກເລີກຢູ່ລຸ່ມໃນມືຖື */
+}

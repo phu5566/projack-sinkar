@@ -1,0 +1,156 @@
+.checkout-container {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    background: #f8f9fa;
+}
+
+.checkout-card {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.order-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.payment-qr {
+    text-align: center;
+    margin: 20px 0;
+    background: #fff5f2;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.qr-img {
+    width: 200px;
+    height: 200px;
+    margin: 10px 0;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.btn-confirm {
+    width: 100%;
+    padding: 15px;
+    background: #FF4500;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .checkout-card { padding: 15px; }
+}
+
+/* ປັບແຕ່ງ Card ໃຫ້ເບິ່ງທັນສະໄໝ */
+.checkout-card {
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08); /* ໃສ່ເງົາໃຫ້ເບິ່ງຟູຂຶ້ນ */
+    border: 1px solid #f0f0f0;
+}
+
+/* ປັບແຕ່ງ QR Code Box */
+.payment-qr {
+    background: #fff9f7; /* ສີສົ້ມອ່ອນໆ */
+    border: 2px dashed #FF4500; /* ເສັ້ນປະອ້ອມ QR */
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+/* ປັບແຕ່ງ Input ທຸກອັນ */
+.input-group label {
+    font-size: 14px;
+    color: #444;
+    margin-left: 5px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.input-group input, 
+.input-group textarea {
+    background: #fdfdfd;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    padding: 14px;
+    transition: 0.3s;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: #FF4500;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 69, 0, 0.1); /* Effect ເວລາກົດພິມ */
+    outline: none;
+}
+
+/* --- ສ່ວນທີ່ເຈົ້າຕ້ອງການ: ປັບແຕ່ງປຸ່ມອັບໂຫລດສະລິບ --- */
+.file-upload-wrapper {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    background: #f3f3f3;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.file-upload-wrapper:hover {
+    background: #eee;
+    border-color: #FF4500;
+}
+
+.file-upload-wrapper input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* ເຊື່ອງປຸ່ມ Choose File ແບບເກົ່າ */
+    cursor: pointer;
+}
+
+.file-upload-wrapper i {
+    font-size: 20px;
+    color: #FF4500;
+    margin-right: 10px;
+}
+
+.file-upload-text {
+    color: #666;
+    font-size: 14px;
+}

@@ -1,0 +1,157 @@
+:root {
+    --primary-color: #FF4500; /* ສີສົ້ມແດງ */
+    --nav-bg: #ffffff;
+    --text-color: #333;
+}
+
+.navbar {
+    background: var(--nav-bg);
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #333; /* ໃຫ້ຄຳວ່າ SHOP ເປັນສີດຳເພື່ອຄວາມເດັ່ນ */
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-menu li {
+    height: 70px;
+}
+
+.nav-menu a {
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 0 1.5rem;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+.btn-auth {
+    background: var(--primary-color);
+    color: #fff !important;
+    border-radius: 8px;
+    height: 40px !important;
+    margin-left: 10px;
+    align-self: center;
+}
+
+/* ສ່ວນຂອງມືຖື (Mobile Responsive) */
+.menu-toggle {
+    display: none; /* ເຊື່ອງໄວ້ກ່ອນໃນໜ້າຈໍຄອມ */
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+@media screen and (max-width: 768px) {
+    .nav-menu {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 0; /* ປິດໄວ້ກ່ອນ */
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #fff;
+        overflow: hidden;
+        transition: all 0.5s ease;
+    }
+
+    .nav-menu.active {
+        height: 300px; /* ເປີດເມນູລົງມາ */
+    }
+
+    .nav-menu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-menu a {
+        padding: 20px;
+        width: 100%;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* ເມື່ອກົດແລ້ວໃຫ້ປຸ່ມ 3 ຂີດປ່ຽນເປັນກາກະບາດ (X) */
+    #mobile-menu.is-active .bar:nth-child(2) { opacity: 0; }
+    #mobile-menu.is-active .bar:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+    #mobile-menu.is-active .bar:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+}
+
+/* ປັບໄລຍະຫ່າງລະຫວ່າງເມນູໃຫ້ພໍດີ */
+.nav-menu a {
+    padding: 0 1.2rem; /* ຫຼຸດ padding ລົງໜ້ອຍໜຶ່ງເພື່ອໃຫ້ມີບ່ອນຫວ່າງ */
+    font-size: 1rem;
+}
+
+/* ຕົບແຕ່ງເມນູປະຫວັດການຊື້ໃຫ້ເດັ່ນ (ຖ້າຕ້ອງການ) */
+.nav-menu li a[href="orders.php"] {
+    color: #555;
+}
+
+.nav-menu li a[href="orders.php"]:hover {
+    color: var(--primary-color);
+}
+
+.cart-link {
+    position: relative;
+}
+
+.badge {
+    background-color: #ff0000; /* ສີແດງ */
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    display: none; /* ເຊື່ອງໄວ້ກ່ອນ ຖ້າຍັງບໍ່ມີສິນຄ້າ */
+}

@@ -1,0 +1,74 @@
+* { box-sizing: border-box; font-family: 'Phetsarath OT', sans-serif; }
+body { background-color: #f4f7f6; margin: 0; padding: 0; }
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.title {
+    color: #FF4500;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.history-list {
+    display: grid;
+    gap: 20px;
+}
+
+/* Card Style */
+.order-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-left: 5px solid #FF4500;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.order-id { font-weight: bold; color: #555; }
+
+/* Status Badge */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.shipping { background: #FFF0EB; color: #FF4500; }
+.success { background: #E8F5E9; color: #2E7D32; }
+
+.order-body h4 { margin: 0; font-size: 18px; color: #333; }
+.price { color: #FF4500; font-weight: bold; font-size: 1.2rem; margin: 5px 0; }
+.date { font-size: 13px; color: #999; }
+
+.order-footer {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+    background: #fdfdfd;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.address { margin: 5px 0 0 0; font-style: italic; }
+
+.no-data { text-align: center; padding: 50px; color: #999; }
+
+/* Responsive ສໍາລັບມືຖື */
+@media (max-width: 600px) {
+    .container { padding: 10px; }
+    .order-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .status-badge { align-self: flex-start; }
+    .order-body h4 { font-size: 16px; }
+}

@@ -1,0 +1,393 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans Lao', sans-serif;
+}
+
+/* 2. ຈັດການໃຫ້ຮູບພາບຢູ່ພາຍໃນ Container ບໍ່ໃຫ້ມັນລົ້ນ */
+.slideshow-container {
+    max-width: 100%;
+    position: relative;
+    margin: auto;
+    overflow: hidden; /* ຕັດສ່ວນທີ່ເກີນອອກ */
+    background: #000; /* ເພີ່ມສີພື້ນຫຼັງປ້ອງກັນເວລາຮູບໂຫຼດຊ້າ */
+}
+
+/* 1. ປິດການສະແດງຜົນຂອງ slides ທັງໝົດໄວ້ກ່ອນ */
+.mySlides {
+    display: none; 
+    width: 100%;
+    position: relative;
+}
+
+
+.slide-image {
+    width: 100%;
+    height: 500px; /* ສຳລັບຄອມ */
+    object-fit: cover;
+    display: block; /* ປ້ອງກັນຊ່ອງຫວ່າງລຸ່ມຮູບ */
+}
+
+@media screen and (max-width: 768px) {
+    .slide-image {
+        height: 300px; /* ສຳລັບມືຖື */
+    }
+}
+
+/* ຂໍ້ຄວາມເທິງຮູບ (ຖ້າຕ້ອງການ) */
+.text {
+    color: #f2f2f2;
+    font-size: 20px;
+    padding: 10px;
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5); /* ພື້ນຫຼັງຂໍ້ຄວາມໃຫ້ອ່ານງ່າຍ */
+}
+
+/* ປຸ່ມ < ແລະ > */
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    z-index: 100; /* ໃຫ້ປຸ່ມຢູ່ເທິງຮູບ */
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* ຈຸດ (Dots) */
+.dots-container {
+    text-align: center;
+    margin-top: 10px;
+    position: relative;
+    z-index: 100;
+}
+
+.dot {
+    cursor: pointer;
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+
+
+/* Effect fade (ປ່ຽນຮູບແບບຄ່ອຍໆ) */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+
+.new-arrivals {
+    padding: 40px 20px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+}
+
+.section-title span {
+    color: #FF4500; /* ສີສົ້ມແດງຕາມ Theme ເຈົ້າ */
+}
+
+.product-carousel-wrapper {
+    width: 100%;
+    overflow: hidden; /* ເຊື່ອງ Scrollbar */
+}
+
+.product-carousel {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease-in-out;
+    padding: 10px;
+}
+
+.product-card-show {
+    min-width: calc(25% - 20px); /* ສະແດງ 4 ອັນໃນຄອມ */
+    background: #f9f9f9;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.product-card-show img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-card-show h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #333;
+}
+
+.product-card-show .price {
+    color: #FF4500;
+    font-weight: bold;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #FF4500;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ສໍາລັບມືຖື */
+@media screen and (max-width: 768px) {
+    .product-card-show {
+        min-width: calc(50% - 10px); /* ສະແດງ 2 ອັນໃນມືຖື */
+    }
+}
+
+.featured-section {
+    background: #fdfdfd;
+    padding: 60px 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.featured-item {
+    display: none; /* ຊ່ອນໄວ້ກ່ອນ */
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+    gap: 40px;
+    animation: fadeEffect 1s;
+}
+
+.featured-item.active {
+    display: flex; /* ສະແດງສະເພາະໂຕທີ່ມີ Class active */
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.featured-image {
+    flex: 1;
+    text-align: center;
+}
+
+.featured-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.featured-info {
+    flex: 1;
+}
+
+.tag {
+    background: #FF4500;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.featured-info h1 {
+    font-size: 36px;
+    margin: 20px 0;
+    color: #222;
+}
+
+.featured-info .description {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.price-tag {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.price-tag span {
+    color: #FF4500;
+}
+
+.btn-more {
+    padding: 15px 35px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-more:hover { background: #FF4500; }
+
+/* Responsive ສໍາລັບມືຖື */
+@media (max-width: 768px) {
+    .featured-item.active {
+        flex-direction: column;
+        text-align: center;
+    }
+    .featured-info h1 { font-size: 28px; }
+}
+
+.footer {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 60px 0 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 ຄໍລຳໃນຄອມ */
+    gap: 40px;
+}
+
+.footer-col h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.footer-col h3::after {
+    content: '';
+    width: 50px;
+    height: 2px;
+    background: #FF4500; /* ສີສົ້ມແດງຕາມ Theme */
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #FF4500;
+}
+
+.footer-logo span { color: #fff; }
+
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #bbb;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+
+.footer-col ul li a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #FF4500;
+    padding-left: 5px;
+}
+
+.social-links { margin-top: 20px; }
+.social-links a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background: #333;
+    color: #fff;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #FF4500;
+    transform: translateY(-3px);
+}
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+    font-size: 13px;
+    color: #777;
+}
+
+/* Responsive ສໍາລັບມືຖື */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 ຄໍລຳໃນ Tablet */
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* 1 ຄໍລຳໃນມືຖື */
+        text-align: center;
+    }
+    .footer-col h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .contact-info p {
+        justify-content: center;
+    }
+}
